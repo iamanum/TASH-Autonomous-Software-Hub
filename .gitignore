@@ -1,0 +1,15 @@
+# Python Environment & Caches
+venv/
+__pycache__/
+*.pyc
+
+# Security (CRITICAL: API Key)
+.env
+# Windows files
+Thumbs.db
+
+# Node/Next.js/Frontend Files
+/frontend/node_modules
+/frontend/.next
+/frontend/out
+/frontend/npm-debug.log

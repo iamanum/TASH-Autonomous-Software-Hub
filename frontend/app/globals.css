@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #030303;
+  --foreground: #e0e0e0;
+  --neon-green: #00ff41;
+  --neon-cyan: #0ff0fc;
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  /* Futuristic Grid Background */
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden; /* No scrollbars on main body */
+}
+
+/* CRT Scanline Effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Glass Panel Effect */
+.glass-panel {
+  background: rgba(15, 20, 25, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  box-shadow: 0 0 40px rgba(0, 255, 65, 0.05);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.glow-border:focus-within {
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+  border-color: var(--neon-green);
+}
+
+/* --- IMPORTANT FIXES FOR INPUT VISIBILITY --- */
+
+/* Force Dark Mode defaults */
+input {
+  color-scheme: dark;
+}
+
+/* Browser Auto-fill Fix - Stops browser from turning input white/yellow */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px black inset !important;
+    -webkit-text-fill-color: #00ff41 !important;
+    caret-color: #00ff41 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
